@@ -239,8 +239,8 @@ export const siteConfig: SiteConfig = {
 		},
 		// 文章页底部的"上次编辑时间"卡片开关
 		showLastModified: true,
-		// 文章过期阈值（天数），超过此天数才显示"上次编辑"卡片
-		outdatedThreshold: 30,
+		// 文章过期阈值（天数），超过此天数才显示"上次编辑"卡片；0 表示每篇都显示
+		outdatedThreshold: 0,
 		// 是否显示文章页的分享按钮
 		share: true,
 		// 是否显示上一篇/下一篇文章导航

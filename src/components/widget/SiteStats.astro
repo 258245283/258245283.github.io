@@ -1,6 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import WidgetLayout from "@/components/common/WidgetLayout.astro";
+import { resolvePostUpdated } from "@/utils/git-last-modified";
 import { siteConfig } from "@/config";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
@@ -56,7 +57,9 @@ function formatNumber(num: number): string {
 // 获取「最后活动」时间：取每篇文章 published 与 updated 中较新的那个，再从全站所有文章里取最大值。这样新发文章和修改老文章都会刷新该字段。
 const getActivityDate = (post: (typeof posts)[number]): Date => {
 	const { published, updated } = post.data;
-	if (updated && updated > published) return updated;
+	const effective =
+		updated ?? resolvePostUpdated(published, post.filePath) ?? published;
+	if (effective > published) return effective;
 	return published;
 };
 

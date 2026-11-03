@@ -2,6 +2,7 @@
 title: sqli-labs
 pinned: false
 published: 2026-10-13
+updated: 2026-11-03
 description: 本篇介绍sqli-labs靶场的通关教程
 tags: [sql注入]
 category: 靶场
