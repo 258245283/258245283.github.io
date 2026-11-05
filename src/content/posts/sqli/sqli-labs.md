@@ -4,33 +4,9 @@ pinned: false
 published: 2026-10-13
 updated: 2026-11-03
 description: 本篇介绍sqli-labs靶场的通关教程
-tags: [sql注入]
+tags: [sqli-labs]
 category: 靶场
 ---
-
-
-## 关于 SQL 注入
-
-**1.找到可能存在注入点的地方**
-
-每个前后端交互的地方都有可能存在注入点
-
-**2.判断闭合及注释方式**
-
-**3.有无回显，报错及报错方式**
-
-此步骤将决定了使用哪种注入方式
-
-**4.测试列数及回显位**
-
-此步骤仅用于联合注入
-
-**5.探测数据库指纹**
-
-本篇所有关卡都是 MySQL。指纹一般看 `version()` / `@@version` 的返回值，或者报错信息里带出的版本号。
-
-**6.使用查询语句**
-
 
 ## GET-联合注入
 
@@ -48,7 +24,9 @@ category: 靶场
 
 而union要求前后select的列数一致，这也是为什么联合查询我们要先判断列数
 
-### less-1
+### less-1~4
+
+less-1 `'`、less-2 数字型、less-3 `')`、less-4 `")`
 
 **1.判断是否有回显及闭合方式**
 
@@ -95,21 +73,12 @@ category: 靶场
 
 ![](<https://img.remit.ee/i/UoKos8jnvVlh>)
 
-### less-2
-
-数字型，不需要闭合，payload 直接接在后面，如 `?id=1 and 1=1`
-
-### less-3
-
-闭合方式是 `')`，payload 形如 `?id=1')--+`
-
-### less-4
-
-闭合方式是 `")`，payload 形如 `?id=1")--+`
 
 ## GET-报错注入
 
-### less-5
+### less-5、6
+
+less-5 `'`、less-6 `"`
 
 **1.判断是否有回显及闭合方式**
 
@@ -174,11 +143,6 @@ category: 靶场
 ![](https://picgocloud.com/m/c2f8e3fc-67df-4f63-96bd-f6e2e503ae76.png)
 
 由此得到了第一行数据，接着替换x的值我们就可以得到全部的数据
-
-### less-6
-
-双引号闭合`"`
-
 
 ## GET-布尔盲注
 
@@ -338,7 +302,9 @@ category: 靶场
 ![](<https://img.remit.ee/i/TCmLm6XllzJD>)
 
 ## GET-时间盲注
-### less-9
+### less-9、10
+
+less-9 `'`、less-10 `"`
 
 发现无论我们输入什么页面都不能返回错误信息，因此考虑时间盲注
 
@@ -410,12 +376,10 @@ category: 靶场
     ?id=1' and if((substr((select username from users limit 0,1),1,1))='D',sleep(5),1) --+
     ...
 
-### less-10
-
-同less-9一致，仅闭合方式不同`"`
-
 ## POST-联合注入
 ### less-11
+
+less-11 `'`、less-12 `")`
 
 **1.判断闭合方式**
 
@@ -489,13 +453,11 @@ less-11后端大致代码：
 
 ![](https://picgocloud.com/m/454e5df3-9f83-49bb-8137-d9957bf17714.png)
 
-### less-12
-
-闭合方式：`")`
-
 ## POST-报错注入
 
-### less-13
+### less-13、14
+
+less-13 `')`、less-14 `"`
 
 **1.判断闭合方式**
 
@@ -545,13 +507,11 @@ less-11后端大致代码：
 
 ![](https://picgocloud.com/m/16d4e577-5e2c-4adb-b232-645ecd4965eb.png)
 
-### less-14
-
-闭合方式：`"`
-
 ## POST-布尔盲注
 
-### less-15
+### less-15、16
+
+less-15 `'`、less-16 `")`
 
 还是先判断闭合方式，但是发现用以往判断闭合方式的方法似乎不管用，常用的闭合方式全部尝试完发现页面始终没有返回登陆成功的信息
 
@@ -576,10 +536,6 @@ less-11后端大致代码：
     ' or length(database())=8 #
 
 我们并不知道用户名是什么，所以不能使用`and`
-
-### less-16
-
-闭合方式是 `")`
 
 ## POST-过滤+报错注入
 
@@ -643,15 +599,11 @@ payload 形如：
 
 报错注入、联合注入均可
 
-### 编码绕过 less-21
+### 编码绕过 less-21、22
+
+less-21 `')`、less-22 `"`
 
 cookie 里的值是 base64 编码的，payload 要先 base64 再放进 Cookie；base64 末尾的 `=` 在 Burp 里可能要写成 `%3D`
-
-闭合方式是 `')`
-
-### less-22
-
-闭合方式是 `"`
 
 ## 过滤
 
@@ -743,10 +695,6 @@ cookie 里的值是 base64 编码的，payload 要先 base64 再放进 Cookie；
 
 联合、报错均可
 
-### less-27a
-
-闭合方式是 `"`
-
 ### less-28
 
 过滤 `union` 和 `select`
@@ -755,7 +703,9 @@ cookie 里的值是 base64 编码的，payload 要先 base64 再放进 Cookie；
 
 ## HTTP参数过滤
 
-### less-29
+### less-29~31
+
+less-29 `'`、less-30 `"`、lsee-31 `")`
 
 绕过WAF
 
@@ -764,14 +714,6 @@ cookie 里的值是 base64 编码的，payload 要先 base64 再放进 Cookie；
 WAF识别第一个参数，`id=1`，是无害的，放行
 
 PHP识别第二个参数`id=0' union select 1,database(),3--+`
-
-### less-30
-
-闭合方式：`"`
-
-### less-31
-
-闭合方式：`")`
 
 ## 宽字节注入
 
@@ -785,7 +727,7 @@ GBK 的首字节范围是 0x81–0xFE，尾字节范围是 0x40–0xFE（0x7F �
 
 UTF-8 的续字节范围是 0x80–0xBF，0x5C 不在这个范围里，所以 0xC2 0x5C 这种组合不合法，0x5C 永远被当作独立的反斜杠。这就是宽字节注入只在 GBK、GB2312、GB18030 这类“尾字节可以落在 0x40–0x7E”的编码里成立的原因。
 
-### less-32
+### less-32、33
 
 addslashes()会在`'`前加上`\`进行转义，目的是将`'`视作普通的字符而不是界定符 **本质是加0x5c**
 
@@ -810,10 +752,6 @@ GBK编码会将两个字符认为一个汉字
 可以将users转为十六进制表示:table_name=0x7573657273
 
 或通过char():table_name=char(117,115,101,114,115)
-
-### less-33
-
-同less-32
 
 ### less-34
 
@@ -888,42 +826,34 @@ payload：`?id=1'; select database(); --+`
 
 以下几关也能用联合注入找到信息，但这几关主要是利用堆叠注入修改数据
 
-### less-38
+### less-38~40
+
+less-38 `'`、less-39 数字型、less-40 `')`
 
     ?id=1';update users set password='123456' where username='Dumb'--+
 
-### less-39
-
-数字型注入
-
-### less-40
-
-闭合方式是 `')`
 
 ### less-41
 
-同 less-39；有回显，但不返回报错
+数字型
 
-### less-42
+有回显，无报错
+
+### less-42、43
+
+less-42 `'`、less-43 `')`
 
 注入点在 `password`，没有回显
 
     '; update users set password='123' where username='admin'#
 
-### less-43
+### less-44、45
 
-同 less-42，闭合方式是 `')`
-
-### less-44
+less-44 `'`、less-45 `')`
 
 不能返回错误信息，可利用布尔盲注读数据
 
     'or length(database())=8 #
-
-### less-45
-
-闭合方式是 `')`
-
 
 ## order by 注入
 
@@ -943,15 +873,14 @@ order by 始终在最后执行
 
 ### less-46、47
 
+less-46 数字型、less-46 `'`
+
 ![](https://picgocloud.com/m/c068b8c0-244a-4dff-948a-2b3af0225826.png)
 
 输入不同的 `sort` 值，表就会按不同顺序排列
 
-less-46 是数字型，可以直接输入：
-
     ?sort=updatexml(1,concat('~',database()),1)
 
-less-47 是单引号闭合，payload 要在前面补一个 `'`。
 
 ### less-48
 
@@ -1012,7 +941,7 @@ or
 
 ### less-50、51
 
-less-50 数字型、less-51 单引号
+less-50 数字型、less-51 `'`
 
 有报错，可堆叠
 
@@ -1024,7 +953,7 @@ less-50 数字型、less-51 单引号
 
 ### less-52、53
 
-less-52 数字型、less-53 单引号
+less-52 数字型、less-53 `'`
 
 无报错，可堆叠
 
