@@ -1,7 +1,7 @@
 ---
-title: CD-3
-updated:
-description: 
+title: DC-3
+published: 2026-12-01
+description: DC-3 靶机渗透记录
 tags: [DC系列靶机]
 category: 笔记
 ---

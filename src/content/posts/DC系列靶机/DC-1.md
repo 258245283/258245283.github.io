@@ -1,6 +1,6 @@
 ---
-title: CD-1
-updated:
+title: DC-1
+published: 2026-11-23
 description: 靶机渗透记录
 tags: [DC系列靶机]
 category: 笔记
